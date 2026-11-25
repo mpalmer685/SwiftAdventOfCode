@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "outputStyle": "Tutor",
+  "permissions": {
+    "allow": [
+      "Bash(./run:*)",
+      "Bash(swift build:*)",
+      "Bash(swift test:*)",
+      "Bash(swift run:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git blame:*)",
+      "Bash(ls:*)",
+      "Edit(/.claude/learning-log.md)"
+    ],
+    "ask": [
+      "Edit(/**)"
+    ],
+    "deny": [
+      "Edit(/Sources/AdventOfCode20*/**)",
+      "Edit(/Sources/AOCKit/**)",
+      "Read(/auth_token)",
+      "WebFetch(domain:reddit.com)",
+      "WebFetch(domain:www.reddit.com)"
+    ]
+  }
+}

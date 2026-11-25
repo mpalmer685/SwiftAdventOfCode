@@ -68,3 +68,7 @@ auth_token
 
 # local benchmark data
 Benchmarks/
+
+# Claude local files
+.claude/learning-log.md
+.claude/settings.local.json
