@@ -13,10 +13,8 @@ struct TheIdealStockingStuffer: Puzzle {
     }
 
     private func lowestNumber(for secretKey: String, leadingZeros: Int) -> Int {
-        let prefix = String(repeating: "0", count: leadingZeros)
         let lowestNumber = (1 ... 100_000_000).first { number in
-            let hash = md5Hash(of: "\(secretKey)\(number)")
-            return hash.hasPrefix(prefix)
+            leadingZerosInMD5Hash(of: "\(secretKey)\(number)") >= leadingZeros
         }
         guard let lowestNumber else {
             fatalError("No solution found")
@@ -25,9 +23,12 @@ struct TheIdealStockingStuffer: Puzzle {
     }
 }
 
-private func md5Hash(of string: String) -> String {
+private func leadingZerosInMD5Hash(of string: String) -> Int {
     let digest = Insecure.MD5.hash(data: Data(string.utf8))
-    return digest.map { String(format: "%02x", $0) }.joined()
+    let leadingDoubleZeros = digest.prefix { $0 == 0 }.count
+    let followingByte = digest.dropFirst(leadingDoubleZeros).lazy.map(\.self).first!
+    let leadingSingleZero = followingByte < 0x10 ? 1 : 0
+    return leadingDoubleZeros * 2 + leadingSingleZero
 }
 
 extension TheIdealStockingStuffer: TestablePuzzle {
