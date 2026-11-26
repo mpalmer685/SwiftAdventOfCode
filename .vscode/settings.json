@@ -1,4 +1,21 @@
 {
+    "customLocalFormatters.formatters": [
+        {
+            "command": "swiftformat stdin --stdinpath ${file} --quiet",
+            "languages": [
+                "swift"
+            ]
+        }
+    ],
+    "[swift]": {
+        "editor.defaultFormatter": "jkillian.custom-local-formatters",
+        "editor.formatOnSave": true
+    },
+    "triggerTaskOnSave.tasks": {
+        "swiftlint": [
+            "**/*.swift"
+        ]
+    },
     "cSpell.words": [
         "adventofcode",
         "antinodes",
