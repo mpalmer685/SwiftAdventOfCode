@@ -46,13 +46,12 @@ struct HauntedWasteland: Puzzle {
         let startingNodes = nodes.keys.filter { $0.ends(with: "A") }
 
         let cycleCounts = startingNodes.map { nodeId in
-            let turns = follow(
+            follow(
                 instructions,
                 for: nodes,
                 startingAt: nodeId,
                 until: { $0.id.ends(with: "Z") },
             )
-            return turns
         }
 
         return lcm(of: cycleCounts)

@@ -37,11 +37,10 @@ struct CosmicExpansion: Puzzle {
             let rowExpandCount = emptyRows.count { $0 < point.y }
             let colExpandCount = emptyColumns.count { $0 < point.x }
 
-            let e = Point2D(
+            return Point2D(
                 point.x + (multiplier - 1) * colExpandCount,
                 point.y + (multiplier - 1) * rowExpandCount,
             )
-            return e
         }
 
         return Set(expanded)

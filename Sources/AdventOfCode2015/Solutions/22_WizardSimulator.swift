@@ -101,7 +101,7 @@ private struct GameState: Hashable {
     }
 }
 
-private struct Spell: Sendable {
+private struct Spell {
     let name: String
     let cost: Int
     private let apply: @Sendable (inout GameState) -> Void
@@ -186,7 +186,7 @@ private struct Spell: Sendable {
     )
 }
 
-private struct Effect: Sendable {
+private struct Effect {
     let name: Name
     let duration: Int
     let onTick: @Sendable (inout GameState) -> Void

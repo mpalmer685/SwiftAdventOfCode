@@ -215,7 +215,7 @@ public struct SavedResults {
     }
 }
 
-struct PuzzleDescriptor: Hashable, Sendable {
+struct PuzzleDescriptor: Hashable {
     let day: Int
     let part: PuzzlePart
 }

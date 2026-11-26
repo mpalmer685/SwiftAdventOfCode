@@ -56,3 +56,8 @@
 --wrapreturntype preserve
 --xcodeindentation disabled
 --yodaswap always
+
+--disable blankLinesBetweenImports
+--disable docComments
+--disable wrapPropertyBodies
+--disable wrapFunctionBodies

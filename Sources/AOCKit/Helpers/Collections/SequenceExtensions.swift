@@ -37,7 +37,7 @@ public extension Sequence {
         return final
     }
 
-    func map<T>(as type: T.Type) -> [T] where T: RawRepresentable, T.RawValue == Element {
+    func map<T: RawRepresentable>(as type: T.Type) -> [T] where T.RawValue == Element {
         compactMap(T.init(rawValue:))
     }
 

@@ -73,10 +73,6 @@ private struct Computer {
         registers[.b]!
     }
 
-    init(instructions: [Instruction]) {
-        self.instructions = instructions
-    }
-
     mutating func run() {
         while pointer < instructions.count {
             guard pointer >= 0 else {

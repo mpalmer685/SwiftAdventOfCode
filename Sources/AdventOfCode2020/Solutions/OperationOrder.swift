@@ -108,7 +108,7 @@ private let noOp: Operation = { _, _ in fatalError() }
 private let add: Operation = { $0 + $1 }
 private let multiply: Operation = { $0 * $1 }
 
-private struct Operator: Sendable {
+private struct Operator {
     let symbol: Character
     let precedence: Precedence
     let associativity: Associativity
@@ -145,7 +145,7 @@ private struct Operator: Sendable {
         }
     }
 
-    struct OperatorSet: ExpressibleByArrayLiteral, Sendable {
+    struct OperatorSet: ExpressibleByArrayLiteral {
         private let operators: [Operator]
 
         static let part1: OperatorSet = [

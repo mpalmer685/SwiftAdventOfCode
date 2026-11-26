@@ -1,6 +1,6 @@
 import AOCKit
 
-struct MonkeyMarket: Puzzle, Sendable {
+struct MonkeyMarket: Puzzle {
     static let day = 22
 
     func part1(input: Input) async throws -> Int {

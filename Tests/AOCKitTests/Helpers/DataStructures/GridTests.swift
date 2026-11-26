@@ -1,9 +1,8 @@
 @testable import AOCKit
 import Testing
 
-@Suite("Grid tests")
 struct GridTests {
-    @Test func gridInitialization() {
+    @Test func `grid initialization`() {
         let data = [
             [1, 2, 3],
             [4, 5, 6],
@@ -21,7 +20,7 @@ struct GridTests {
         }
     }
 
-    @Test func gridInitializationWithFiller() {
+    @Test func `grid initialization with filler`() {
         let grid = Grid(width: 4, height: 3, filledWith: 0)
         #expect(grid.width == 4)
         #expect(grid.height == 3)
@@ -34,7 +33,7 @@ struct GridTests {
         }
     }
 
-    @Test func gridInitializationWithTransform() {
+    @Test func `grid initialization with transform`() {
         let data = [
             ["1", "2", "3"],
             ["4", "5", "6"],
@@ -52,7 +51,7 @@ struct GridTests {
         }
     }
 
-    @Test func gridContainsPoint() {
+    @Test func `grid contains point`() {
         let grid = Grid(width: 3, height: 3, filledWith: 0)
 
         #expect(grid.contains(Point2D(1, 1)) == true)
@@ -68,7 +67,7 @@ struct GridTests {
         #expect(grid.contains(x: 1, y: -1) == false)
     }
 
-    @Test func gridSubscripts() {
+    @Test func `grid subscripts`() {
         var grid = Grid(width: 2, height: 2, filledWith: 0)
 
         grid[Point2D(0, 0)] = 1
@@ -85,7 +84,7 @@ struct GridTests {
         #expect(grid[safe: Point2D(1, 1)] == 4)
     }
 
-    @Test func gridRowSubscripts() {
+    @Test func `grid row subscripts`() {
         let grid = Grid([
             [1, 2, 3, 4],
             [5, 6, 7, 8],
@@ -104,7 +103,7 @@ struct GridTests {
         ])
     }
 
-    @Test func gridColumnSubscripts() {
+    @Test func `grid column subscripts`() {
         let grid = Grid([
             [1, 2, 3, 4],
             [5, 6, 7, 8],
@@ -123,7 +122,7 @@ struct GridTests {
         ])
     }
 
-    @Test func gridLocationOfCell() {
+    @Test func `grid location of cell`() {
         let grid = Grid([
             [1, 2, 3],
             [4, 5, 6],

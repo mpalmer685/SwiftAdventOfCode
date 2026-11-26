@@ -58,13 +58,6 @@ private struct Computer {
         outputBuffer.map(String.init).joined(separator: ",")
     }
 
-    private init(registerA: Int, registerB: Int, registerC: Int, program: [Int]) {
-        self.registerA = registerA
-        self.registerB = registerB
-        self.registerC = registerC
-        self.program = program
-    }
-
     static func parse(from input: Input) -> Self {
         let lines = input.lines
         let registerA = lines[0].integers[0]

@@ -143,7 +143,7 @@ public extension Scanner where C == String {
         data[cursor...].starts(with: regex)
     }
 
-    mutating func scan<R>(using pattern: R) -> Regex<R.RegexOutput>.Match? where R: RegexComponent {
+    mutating func scan<R: RegexComponent>(using pattern: R) -> Regex<R.RegexOutput>.Match? {
         let sample = data[cursor...]
         guard let match = sample.prefixMatch(of: pattern) else {
             return nil
