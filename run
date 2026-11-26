@@ -33,7 +33,15 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-cmd="swift run -c $config aoc --year ${year}"
+# Swift Build (the default build system since Swift 6.4) shares one build tree
+# between debug and release, so switching configs triggers a full rebuild.
+# Giving release its own scratch path keeps both configs incremental.
+scratch=""
+if [[ $config == release ]]; then
+    scratch="--scratch-path .build/scratch-release "
+fi
+
+cmd="swift run -c $config ${scratch}aoc --year ${year}"
 
 case $subcommand in
     next)
