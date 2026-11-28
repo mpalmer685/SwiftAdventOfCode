@@ -40,6 +40,10 @@ let package = Package(
             name: "AdventOfCode2025",
             targets: ["AdventOfCode2025"],
         ),
+        .library(
+            name: "AdventOfCode2026",
+            targets: ["AdventOfCode2026"],
+        ),
         .executable(
             name: "aoc",
             targets: ["aoc"],
@@ -102,6 +106,10 @@ let package = Package(
             name: "AdventOfCode2025",
             dependencies: ["AOCKit"],
         ),
+        .target(
+            name: "AdventOfCode2026",
+            dependencies: ["AOCKit"],
+        ),
         .executableTarget(
             name: "aoc",
             dependencies: [
@@ -113,6 +121,7 @@ let package = Package(
                 "AdventOfCode2023",
                 "AdventOfCode2024",
                 "AdventOfCode2025",
+                "AdventOfCode2026",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
                 .product(name: "Codextended", package: "Codextended"),
                 .product(name: "Files", package: "Files"),

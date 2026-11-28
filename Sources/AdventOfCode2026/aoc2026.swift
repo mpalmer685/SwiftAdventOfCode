@@ -1,0 +1,6 @@
+import AOCKit
+
+public let aoc2026 = AdventOfCodeEvent(
+    year: 2026,
+    puzzles: [],
+)
