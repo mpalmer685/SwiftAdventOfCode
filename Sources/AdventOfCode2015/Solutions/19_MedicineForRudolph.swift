@@ -29,11 +29,28 @@ struct MedicineForRudolph: Puzzle {
             }
         }
 
+        let maxAttempts = 30
+        for _ in 0 ..< maxAttempts {
+            if let stepCount = countSteps(
+                toForm: String(target.reversed()),
+                from: reversedReplacements.shuffled(),
+            ) {
+                return stepCount
+            }
+        }
+
+        fatalError("No solution found after \(maxAttempts) attempts")
+    }
+
+    private func countSteps(
+        toForm target: String,
+        from replacements: [(String, String)],
+    ) -> Int? {
         var steps = 0
-        var currentMolecule = String(target.reversed())
+        var currentMolecule = target
         while currentMolecule != "e" {
             var didReplace = false
-            for (to, from) in reversedReplacements {
+            for (to, from) in replacements {
                 if let range = currentMolecule.range(of: to) {
                     currentMolecule.replaceSubrange(range, with: from)
                     steps += 1
@@ -42,7 +59,7 @@ struct MedicineForRudolph: Puzzle {
                 }
             }
             if !didReplace {
-                fatalError("No replacement found; stuck at molecule: \(currentMolecule)")
+                return nil
             }
         }
 
