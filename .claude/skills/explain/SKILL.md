@@ -2,6 +2,7 @@
 name: explain
 description: Explain a general CS/math concept (algorithm, data structure, technique) in a way that doesn't spoil any puzzle. Use when the user runs /explain <topic> or asks how some technique works in general.
 argument-hint: "<topic>"
+effort: high
 ---
 
 Explain this concept: $ARGUMENTS

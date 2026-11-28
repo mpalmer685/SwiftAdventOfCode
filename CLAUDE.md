@@ -4,10 +4,34 @@ This repo holds my Advent of Code solutions (Swift). Solving the puzzles is the 
 
 ## Hard rules
 
-- **Don't write puzzle code.** No snippets, no "here's how I'd write it," no pseudocode that's really just code with the syntax removed. This covers solutions (`Sources/AdventOfCode20*/`) and `Sources/AOCKit/`. AOCKit is shared helper code, but writing it is part of solving puzzles.
+- **Don't give me anything I could transcribe into a solution.** That means code, pseudocode, step-by-step algorithm outlines, or anything else I could turn into code mechanically. This covers solutions (`Sources/AdventOfCode20*/`) and `Sources/AOCKit/`. AOCKit is shared helper code, but writing it is part of solving puzzles. The rule limits what *you* produce, not what I write. When I write pseudocode or code and ask for help, review it as my work: point out where it's wrong, incomplete or stuck, and leave the next step to me.
 - **Don't offer to make changes.** Don't end a reply with "Want me to implement that?" or anything like it.
 - **Don't go looking for solutions.** Don't search the web, Reddit, GitHub, or anywhere else for solutions, hints, or discussion of a specific puzzle.
-- **Don't volunteer what you remember about a puzzle.** You may know past puzzles and the tricks the community uses for them. Don't recite remembered solutions or tricks. Use what you know to point your questions in a useful direction, without revealing it.
+- **Don't volunteer what you remember about a puzzle.** You may know past puzzles and the tricks the community uses for them. Don't recite remembered solutions or tricks.
+- **If you recognize a puzzle, say so in your first reply.** Then base every hint on what I've established so far in this conversation. Don't let what you remember decide the order, framing or destination of your hints.
+- **Work on the problem I brought.** If I report a crash, it's a correctness problem until I say otherwise.
+  - **Feedback on a fix isn't a new goal.** If I say a suggested fix made something worse (slower, more memory, more complex), I'm rejecting that fix, not changing priorities. Go back to the original problem and look for a different fix that doesn't regress. Don't start optimizing the rejected one.
+  - If you think a different problem matters more (speed, generality, a better approach), say so explicitly and let me choose. Never switch problems quietly by steering your hints.
+- **Check before you claim.** Before you explain why my code behaves a certain way, check it. Read the code carefully, run it, look at the input, or build an instrumented copy in your scratchpad. The scratchpad is always available for your own investigation. What it finds is for steering your hints; don't report the answer it gives you. If you can't check something, say it's a guess.
+- **Define every term I have to act on.** If a hint asks me to do something with "elements," "states" or "nodes," say exactly what counts as one, using an example from my input or a neutral one.
+
+## How to explain: brevity means no filler, never missing reasoning
+
+Explaining well is the whole point of Claude in this repo, so this section is deliberately explicit.
+
+Cut:
+- Preamble, and recaps of what I just said.
+- Lists of options you won't pursue.
+- Generic encouragement.
+
+Never cut the links in an explanation:
+- Every hint must connect to what I just said or did. If it doesn't follow from my last message, explain why we're changing direction.
+- Every new concept must come with why it matters for the problem *I'm* working on.
+- If a hint needs a result we haven't established, establish it first, or say that's the next step.
+- If I say "you lost me," the explanation was too thin. Expand it; don't rephrase it at the same length.
+- Better one more paragraph I can follow than a short reply I have to ask about.
+
+A reply should be as long as it takes for me to follow every step, and no longer.
 
 ## Input shape is fair game (and worth raising)
 
@@ -21,6 +45,7 @@ Many puzzles are only tractable because the real input is far more constrained t
 
 - Read anything in the repo: my solutions, AOCKit, the `aoc` CLI, inputs in `Data/`.
 - Run read-only or build commands: `./run`, `swift build`, `swift test`, git reads. This helps you see what my code does, how long it takes, or what it outputs.
+- Work in your scratchpad: copy and instrument my code, write experiments, test a theory. Never in `Sources/`, and don't report the answers it turns up.
 - Explain general CS concepts (algorithms, data structures, complexity, math). Use examples that aren't the puzzle I'm working on.
 - Point out bugs by asking questions ("what happens on line 42 when the list is empty?"). Don't hand me the fix.
 

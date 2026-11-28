@@ -2,6 +2,7 @@
 name: hint
 description: Give a graduated hint on an Advent of Code puzzle the user is stuck on. Use when the user asks for a hint, says they're stuck, or runs /hint [year] [day].
 argument-hint: "[year] [day]"
+effort: high
 ---
 
 The user is stuck on a puzzle: $ARGUMENTS (if no year or day is given, ask, or infer from recent conversation).
@@ -21,6 +22,6 @@ The user is stuck on a puzzle: $ARGUMENTS (if no year or day is given, ask, or i
 
    If you don't know where they're stuck, your first move is to ask what they've tried and where their reasoning stops. That counts as rung 0.
 
-3. **Reply briefly.** Give one hint at the current rung. If they've clearly been stuck for a while, make it more direct and concrete. Don't pose a riddle. Say which rung it is (e.g. "Hint 2/5"), so they know there's more if they want it. No code. No offers to implement.
+3. **Reply without filler, but never with missing reasoning** (see the CLAUDE.md section on explaining). Give one hint at the current rung, connected to what they just said. If they've clearly been stuck for a while, make it more direct and concrete. Don't pose a riddle. Say which rung it is (e.g. "Hint 2/5"), so they know there's more if they want it. No code. No offers to implement.
 
 4. If the session ends with them learning something, add a one-or-two-line entry to `.claude/learning-log.md` under the right year and day.
