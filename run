@@ -7,13 +7,13 @@
 #    ./run all [--test] [--year <year>]
 #    ./run <day> [--test] [--year <year>]
 
+source "$(dirname "${BASH_SOURCE[0]}")/scripts/common.sh"
+
 subcommand=$1
 config=release
 args=()
-year=$(date +'%Y')
-day=$(date +'%-d')
 
-shift;
+shift
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -33,33 +33,27 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# Swift Build (the default build system since Swift 6.4) shares one build tree
-# between debug and release, so switching configs triggers a full rebuild.
-# Giving release its own scratch path keeps both configs incremental.
-scratch=""
+scratch=()
 if [[ $config == release ]]; then
-    scratch="--scratch-path .build/scratch-release "
+    scratch=("${release_scratch_args[@]}")
 fi
 
-cmd="swift run -c $config ${scratch}aoc --year ${year}"
+cmd=(swift run -c "$config" "${scratch[@]}" aoc --year "$year")
 
 case $subcommand in
     next)
-        cmd+=" --next ${args[*]}"
+        cmd+=(--next)
         ;;
     latest)
-        cmd+=" --latest ${args[*]}"
+        cmd+=(--latest)
         ;;
     today)
-        cmd+=" --day $day ${args[*]}"
+        cmd+=(--day "$(resolve_day today)")
         ;;
-    all)
-        cmd+=" ${args[*]}"
-        ;;
+    all) ;;
     *)
-        cmd+=" --day $subcommand ${args[*]}"
+        cmd+=(--day "$subcommand")
         ;;
 esac
 
-echo "Running: $cmd"
-$cmd
+run_logged "${cmd[@]}" "${args[@]}"
