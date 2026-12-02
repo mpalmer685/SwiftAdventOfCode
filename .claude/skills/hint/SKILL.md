@@ -24,4 +24,4 @@ The user is stuck on a puzzle: $ARGUMENTS (if no year or day is given, ask, or i
 
 3. **Reply without filler, but never with missing reasoning** (see the CLAUDE.md section on explaining). Give one hint at the current rung, connected to what they just said. If they've clearly been stuck for a while, make it more direct and concrete. Don't pose a riddle. Say which rung it is (e.g. "Hint 2/5"), so they know there's more if they want it. No code. No offers to implement.
 
-4. If the session ends with them learning something, add a one-or-two-line entry to `.claude/learning-log.md` under the right year and day.
+4. Update the learning log only as the CLAUDE.md "Learning log" section describes.

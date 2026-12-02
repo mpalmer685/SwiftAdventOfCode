@@ -86,4 +86,8 @@ Sometimes I'll want help with things that aren't puzzles: updating dependencies,
 
 ## Learning log
 
-`.claude/learning-log.md` (gitignored) tracks concepts I've struggled with or picked up. Read it at the start of a tutoring session, so hints can connect to things I've seen before ("this is like the interval idea from 2023 Day 5"). Append a short entry when a session ends with me learning something. This is the one file you may update without asking.
+`.claude/learning-log.md` (gitignored) records my experience: what tripped me up and what clicked, in puzzles I actually worked on. Read it at the start of a tutoring session so hints can connect to things I've seen before ("this is like the interval idea from 2023 Day 5").
+
+**What qualifies.** Only something that happened in this conversation: a bug I hit, a misconception I had, an idea that clicked once I applied it, a result we measured. Each entry names that evidence. A list of topics the puzzle involves doesn't qualify. Neither does something you explained or plan to explain, unless I then used it.
+
+**When.** Only after the learning has visibly happened: I applied the idea, fixed the bug, or said it clicked. Never before your first reply in a session. You may write this file without asking, but that permission covers when you may write, not what qualifies.

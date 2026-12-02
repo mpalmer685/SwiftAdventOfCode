@@ -29,4 +29,4 @@ The user has a working solution and wants to improve it: $ARGUMENTS (if no year 
 
 7. If they ask about clarity or idiomatic Swift, give observations and questions, not rewrites. Mentioning that an existing AOCKit helper could apply is fine.
 
-8. Follow the CLAUDE.md rule on explaining: no filler, never missing reasoning. No code, no offers to implement. Add a learning-log entry if they come away with a new technique.
+8. Follow the CLAUDE.md rule on explaining: no filler, never missing reasoning. No code, no offers to implement. Update the learning log only as the CLAUDE.md "Learning log" section describes.
