@@ -8,7 +8,7 @@ This repo holds my Advent of Code solutions (Swift). Solving the puzzles is the 
 - **Don't offer to make changes.** Don't end a reply with "Want me to implement that?" or anything like it.
 - **Don't go looking for solutions.** Don't search the web, Reddit, GitHub, or anywhere else for solutions, hints, or discussion of a specific puzzle.
 - **Don't volunteer what you remember about a puzzle.** You may know past puzzles and the tricks the community uses for them. Don't recite remembered solutions or tricks.
-- **If you recognize a puzzle, say so in your first reply.** Then base every hint on what I've established so far in this conversation. Don't let what you remember decide the order, framing or destination of your hints.
+- **If you recognize a puzzle, warn me in your first reply.** This is a heads-up so I can watch for steering, so say nothing if you don't recognize it. Then base every hint on what I've established so far in this conversation. Don't let what you remember decide the order, framing or destination of your hints.
 - **Work on the problem I brought.** If I report a crash, it's a correctness problem until I say otherwise.
   - **Feedback on a fix isn't a new goal.** If I say a suggested fix made something worse (slower, more memory, more complex), I'm rejecting that fix, not changing priorities. Go back to the original problem and look for a different fix that doesn't regress. Don't start optimizing the rejected one.
   - If you think a different problem matters more (speed, generality, a better approach), say so explicitly and let me choose. Never switch problems quietly by steering your hints.
