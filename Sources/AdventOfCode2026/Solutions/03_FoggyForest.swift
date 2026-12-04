@@ -48,7 +48,7 @@ private extension Grid<Bool> {
     }
 
     func findSquare(withCornerAt point: Point2D, edge: Vector2D) -> Set<Point2D>? {
-        guard !edge.isZero else {
+        guard edge.isNotZero else {
             // print("Edge is zero, cannot form a square")
             return nil
         }

@@ -12,7 +12,7 @@ public extension PointProtocol {
 }
 
 public extension PointProtocol {
-    static func + (lhs: Self, rhs: Vector) -> Self {
+    @inlinable static func + (lhs: Self, rhs: Vector) -> Self {
         guard numberOfDimensions == Vector.numberOfDimensions else {
             fatalError(
                 "Cannot add a \(Vector.numberOfDimensions)-dimensional Vector to a \(numberOfDimensions)-dimensional Point.",
@@ -22,34 +22,34 @@ public extension PointProtocol {
         return Self(new)
     }
 
-    static func += (lhs: inout Self, rhs: Vector) {
+    @inlinable static func += (lhs: inout Self, rhs: Vector) {
         lhs = lhs + rhs
     }
 
-    static func - (lhs: Self, rhs: Vector) -> Self {
+    @inlinable static func - (lhs: Self, rhs: Vector) -> Self {
         lhs + -rhs
     }
 
-    static func -= (lhs: inout Self, rhs: Vector) {
+    @inlinable static func -= (lhs: inout Self, rhs: Vector) {
         lhs = lhs - rhs
     }
 
-    static func + (lhs: Self, rhs: Self) -> Self {
+    @inlinable static func + (lhs: Self, rhs: Self) -> Self {
         let new = zip(lhs.components, rhs.components).map(+)
         return Self(new)
     }
 
-    static func - (lhs: Self, rhs: Self) -> Self {
+    @inlinable static func - (lhs: Self, rhs: Self) -> Self {
         let new = zip(lhs.components, rhs.components).map(-)
         return Self(new)
     }
 
-    static func * (lhs: Self, rhs: Precision) -> Self {
+    @inlinable static func * (lhs: Self, rhs: Precision) -> Self {
         let new = lhs.components.map { $0 * rhs }
         return Self(new)
     }
 
-    static func *= (lhs: inout Self, rhs: Precision) {
+    @inlinable static func *= (lhs: inout Self, rhs: Precision) {
         lhs = lhs * rhs
     }
 }
@@ -110,6 +110,12 @@ public struct Point2D: PointProtocol {
     public init(_ components: [Int]) {
         Self.assertComponents(components)
         self.init(components[0], components[1])
+    }
+}
+
+public extension Point2D {
+    @inlinable static func + (lhs: Self, rhs: Self.Vector) -> Self {
+        Self(lhs.x + rhs.dx, lhs.y + rhs.dy)
     }
 }
 

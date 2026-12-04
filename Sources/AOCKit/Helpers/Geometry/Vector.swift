@@ -10,10 +10,10 @@ public extension VectorProtocol {
 }
 
 public extension VectorProtocol {
-    var isZero: Bool { components.allSatisfy { $0 == 0 } }
-    var isNotZero: Bool { !isZero }
+    @inlinable var isZero: Bool { components.allSatisfy { $0 == 0 } }
+    @inlinable var isNotZero: Bool { !isZero }
 
-    var isOrthogonal: Bool {
+    @inlinable var isOrthogonal: Bool {
         components.count { $0 != 0 } <= 1
     }
 
