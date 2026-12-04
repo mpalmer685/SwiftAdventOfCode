@@ -5,5 +5,6 @@ public let aoc2026 = AdventOfCodeEvent(
     puzzles: [
         DustyShed(),
         FulminatingFarmland(),
+        FoggyForest(),
     ],
 )
