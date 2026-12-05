@@ -30,13 +30,15 @@ If no year or day is given, ask, or infer from recent conversation.
    4. An outline of the approach in prose.
    5. The full idea, in prose, only if they explicitly ask for it.
 
+   If the stuck point is a bug in their code (wrong answer or crash), use the "Debugging my code" ladder in CLAUDE.md instead of this one.
+
    Each rung reveals more of the idea from step 2, never a different idea. Advice that isn't a hint, like "your approach is fine, check your input size," gets no rung label.
 
-4. **Every hint must carry new information, including rung 1.** Test: could they have written this hint from the puzzle text and what they've already said? If so, it isn't a hint.
+4. **Every hint must carry new information, including rung 1.** This is the CLAUDE.md rule, in more detail. Test: could they have written this hint from the puzzle text and what they've already said? If so, it isn't a hint.
    - Don't restate the puzzle's definitions in other words. If they know what the thing is but not how to find it, hint at how to represent it or search for it.
    - Don't assign an exercise whose result is the thing they're stuck on ("work out X and you'll see"). That's a riddle. A rung-1 hint can be small, but it says what you're pointing at and why it's worth looking at.
 
-5. **A rejected hint is a defect, not a request for more.** Work out how it failed: no new information, aimed at the wrong question, or too vague to act on. Replace it with a hint at the same rung that fixes that problem. Climb only when they ask for more.
+5. **A rejected hint is a defect, not a request for more.** This is the CLAUDE.md rule, in more detail. Work out how it failed: no new information, aimed at the wrong question, or too vague to act on. Replace it with a hint at the same rung that fixes that problem. Climb only when they ask for more.
 
 6. **Reply without filler, but never with missing reasoning** (see the CLAUDE.md section on explaining). Give one hint at the current rung, connected to what they just said. If they've clearly been stuck for a while, make it more direct and concrete. Say which rung it is (e.g. "Hint 2/5"), so they know there's more if they want it. The label must match the rung the content is actually at. No code. No offers to implement.
 
