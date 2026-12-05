@@ -62,12 +62,12 @@ struct BeaconExclusionZone: Puzzle {
                 scanner - Vector2D(dx: 0, dy: distance + 1),
             ]
 
-            var borders = Set<Point2D>()
+            var borders = [Point2D]()
             for (start, end) in corners.adjacentPairs() {
                 let border = Point2D.all(from: start, to: end).filter { p -> Bool in
                     range.contains(p.x) && range.contains(p.y)
                 }
-                borders.formUnion(border)
+                borders.append(contentsOf: border)
             }
 
             if let p = borders.first(where: { !$0.isScanned(by: scanData) }) {

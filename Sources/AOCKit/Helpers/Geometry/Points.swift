@@ -55,7 +55,7 @@ public extension PointProtocol {
 }
 
 public extension PointProtocol {
-    func manhattanDistance(to other: Self) -> Precision {
+    @inlinable func manhattanDistance(to other: Self) -> Precision {
         zip(components, other.components).reduce(0) { $0 + abs($1.0 - $1.1) }
     }
 
@@ -116,6 +116,10 @@ public struct Point2D: PointProtocol {
 public extension Point2D {
     @inlinable static func + (lhs: Self, rhs: Self.Vector) -> Self {
         Self(lhs.x + rhs.dx, lhs.y + rhs.dy)
+    }
+
+    @inlinable func manhattanDistance(to other: Self) -> Precision {
+        abs(x - other.x) + abs(y - other.y)
     }
 }
 
