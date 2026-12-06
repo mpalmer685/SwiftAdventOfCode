@@ -8,5 +8,6 @@ public let aoc2026 = AdventOfCodeEvent(
         FoggyForest(),
         PerilousPier(),
         RhythmicFactory(),
+        ObscuredAirfield(),
     ],
 )
