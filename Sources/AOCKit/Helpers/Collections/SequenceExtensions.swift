@@ -18,12 +18,14 @@ public extension Sequence {
         return final
     }
 
+    @inlinable
     func max(by keyPath: KeyPath<Element, some Comparable>) -> Self.Element? {
         self.max { first, second in
             first[keyPath: keyPath] < second[keyPath: keyPath]
         }
     }
 
+    @inlinable
     func max<N: Comparable>(of element: (Element) -> N) -> N? {
         var final: N?
         for i in self {

@@ -5,6 +5,7 @@ public protocol Graph {
 }
 
 public extension Graph {
+    @inlinable
     @discardableResult
     func depthFirstTraverse(
         from start: Node,
@@ -34,8 +35,9 @@ public extension Graph {
         return []
     }
 
+    @inlinable
     @discardableResult
-    private func breadthFirstTraverse(
+    internal func breadthFirstTraverse(
         from start: Node,
         visitor: (Path<Node>) -> Void,
         until goalReached: (Node) -> Bool,
@@ -63,6 +65,7 @@ public extension Graph {
         return []
     }
 
+    @inlinable
     @discardableResult
     func breadthFirstTraverse(
         from start: Node,
@@ -72,14 +75,17 @@ public extension Graph {
         breadthFirstTraverse(from: start, visitor: { visitor($0.value) }, until: goalReached)
     }
 
+    @inlinable
     func shortestPath(from start: Node, until goalReached: (Node) -> Bool) -> [Node] {
         breadthFirstTraverse(from: start, until: goalReached)
     }
 
+    @inlinable
     func shortestPath(from start: Node, to end: Node) -> [Node] {
         breadthFirstTraverse(from: start, until: { $0 == end })
     }
 
+    @inlinable
     func nodesAccessible(from start: Node) -> [Node: Int] {
         var nodesAccessible: [Node: Int] = [:]
         breadthFirstTraverse(
@@ -90,6 +96,7 @@ public extension Graph {
         return nodesAccessible
     }
 
+    @inlinable
     func furthestNode(from start: Node) -> (node: Node, distance: Int) {
         var pair = (start, 0)
         breadthFirstTraverse(
@@ -100,6 +107,7 @@ public extension Graph {
         return pair
     }
 
+    @inlinable
     func countPaths(from start: Node, to end: Node) -> Int {
         // need to memoize paths to avoid exponential blowup
         var memoizedPaths: [Node: Int] = [:]
@@ -118,10 +126,55 @@ public extension Graph {
     }
 }
 
-private final class Path<Value: Hashable>: LinkedPath {
-    let value: Value
-    let parent: Path<Value>?
+public extension Graph {
+    @inlinable
+    func shortestPath(
+        from start: Node,
+        until goalReached: (Node) -> Bool,
+        estimateRemainingCost: (Node) -> Int,
+    ) -> [Node] {
+        WeightedGraphAdapter<Node>(determineNeighbors: neighbors(of:)).shortestPath(
+            from: start,
+            until: goalReached,
+            estimateRemainingCost: estimateRemainingCost,
+        )
+    }
 
+    @inlinable
+    func shortestPath(
+        from start: Node,
+        to end: Node,
+        estimateRemainingCost: (Node) -> Int,
+    ) -> [Node] {
+        WeightedGraphAdapter<Node>(determineNeighbors: neighbors(of:)).shortestPath(
+            from: start,
+            to: end,
+            estimateRemainingCost: estimateRemainingCost,
+        )
+    }
+}
+
+@usableFromInline
+struct WeightedGraphAdapter<Node: Hashable>: WeightedGraph {
+    @usableFromInline let determineNeighbors: (Node) -> [Node]
+
+    @usableFromInline
+    init(determineNeighbors: @escaping (Node) -> [Node]) {
+        self.determineNeighbors = determineNeighbors
+    }
+
+    @inlinable
+    func neighbors(of node: Node) -> [(Node, Int)] {
+        let neighbors = determineNeighbors(node)
+        return neighbors.map { ($0, 1) }
+    }
+}
+
+@usableFromInline final class Path<Value: Hashable>: LinkedPath {
+    @usableFromInline let value: Value
+    @usableFromInline let parent: Path<Value>?
+
+    @usableFromInline
     init(_ value: Value, parent: Path<Value>? = nil) {
         self.value = value
         self.parent = parent

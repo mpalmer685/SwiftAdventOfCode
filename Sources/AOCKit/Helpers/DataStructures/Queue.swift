@@ -3,6 +3,9 @@ public struct Queue<Element> {
 
     public var isEmpty: Bool { elements.isEmpty }
 
+    @usableFromInline
+    init() {}
+
     public mutating func push(_ el: Element) {
         elements.append(el)
     }

@@ -12,5 +12,6 @@ public let aoc2026 = AdventOfCodeEvent(
         LavaFlows(),
         WordPass(),
         PeacefulParlor(),
+        IcyExpanse(),
     ],
 )

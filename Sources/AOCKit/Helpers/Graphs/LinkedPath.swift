@@ -1,3 +1,4 @@
+@usableFromInline
 protocol LinkedPath: Hashable {
     associatedtype Value
 
@@ -6,6 +7,7 @@ protocol LinkedPath: Hashable {
 }
 
 extension LinkedPath {
+    @usableFromInline
     var path: [Value] {
         var result: [Value] = []
         var node = self
@@ -18,10 +20,12 @@ extension LinkedPath {
 }
 
 extension LinkedPath where Value: Hashable {
+    @usableFromInline
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.value == rhs.value
     }
 
+    @usableFromInline
     func hash(into hasher: inout Hasher) {
         hasher.combine(value)
     }

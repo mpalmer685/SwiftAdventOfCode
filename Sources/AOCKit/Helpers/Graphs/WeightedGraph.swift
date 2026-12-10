@@ -6,12 +6,15 @@ public protocol WeightedGraph {
 }
 
 public extension WeightedGraph {
-    private typealias Path = PathNode<Node, Cost>
+    @usableFromInline
+    internal typealias Path = PathNode<Node, Cost>
 
+    @inlinable
     @discardableResult
-    private func traverse(
+    internal func traverse(
         from start: Node,
         until goalReached: (Node) -> Bool,
+        estimateRemainingCost: (Node) -> Cost,
     ) -> (Path?, [Node: Path]) {
         let startSegment = Path(start)
 
@@ -29,7 +32,12 @@ public extension WeightedGraph {
             }
 
             for (next, cost) in neighbors(of: node) {
-                let path = Path(next, moveCost: cost, parent: current)
+                let path = Path(
+                    next,
+                    moveCost: cost,
+                    estimatedRemainingCost: estimateRemainingCost(next),
+                    parent: current,
+                )
 
                 if let bestPath = explored[next], bestPath.costFromStart <= path.costFromStart {
                     continue
@@ -43,52 +51,97 @@ public extension WeightedGraph {
         return (nil, explored)
     }
 
-    func shortestPath(from start: Node, until goalReached: (Node) -> Bool) -> [Node] {
-        let (bestPath, _) = traverse(from: start, until: goalReached)
+    @inlinable
+    func shortestPath(
+        from start: Node,
+        until goalReached: (Node) -> Bool,
+        estimateRemainingCost: (Node) -> Cost = { _ in 0 },
+    ) -> [Node] {
+        let (bestPath, _) = traverse(
+            from: start,
+            until: goalReached,
+            estimateRemainingCost: estimateRemainingCost,
+        )
         guard let bestPath else { return [] }
         return bestPath.path
     }
 
-    func shortestPath(from start: Node, to end: Node) -> [Node] {
-        shortestPath(from: start, until: { $0 == end })
+    @inlinable
+    func shortestPath(
+        from start: Node,
+        to end: Node,
+        estimateRemainingCost: (Node) -> Cost = { _ in 0 },
+    ) -> [Node] {
+        shortestPath(
+            from: start,
+            until: { $0 == end },
+            estimateRemainingCost: estimateRemainingCost,
+        )
     }
 
-    func costOfPath(from start: Node, until goalReached: (Node) -> Bool) -> Cost {
-        let (bestPath, _) = traverse(from: start, until: goalReached)
+    @inlinable
+    func costOfPath(
+        from start: Node,
+        until goalReached: (Node) -> Bool,
+        estimateRemainingCost: (Node) -> Cost = { _ in 0 },
+    ) -> Cost {
+        let (bestPath, _) = traverse(
+            from: start,
+            until: goalReached,
+            estimateRemainingCost: estimateRemainingCost,
+        )
         guard let bestPath else { return 0 }
         return bestPath.costFromStart
     }
 
-    func costOfPath(from start: Node, to end: Node) -> Cost {
-        costOfPath(from: start, until: { $0 == end })
+    @inlinable
+    func costOfPath(
+        from start: Node,
+        to end: Node,
+        estimateRemainingCost: (Node) -> Cost = { _ in 0 },
+    ) -> Cost {
+        costOfPath(from: start, until: { $0 == end }, estimateRemainingCost: estimateRemainingCost)
     }
 
+    @inlinable
     func nodesAccessible(from start: Node, until goalReached: (Node) -> Bool = { _ in
         false
     }) -> [Node: Cost] {
-        let (_, explored) = traverse(from: start, until: goalReached)
+        let (_, explored) = traverse(
+            from: start,
+            until: goalReached,
+            estimateRemainingCost: { _ in 0 },
+        )
         return explored.mapValues(\.costFromStart)
     }
 }
 
-private final class PathNode<Value: Hashable, Cost: Numeric & Comparable>: LinkedPath, Comparable {
-    let value: Value
-    let costFromStart: Cost
-    let parent: PathNode?
+@usableFromInline
+final class PathNode<Value: Hashable, Cost: Numeric & Comparable>: LinkedPath, Comparable {
+    @usableFromInline let value: Value
+    @usableFromInline let costFromStart: Cost
+    let estimatedRemainingCost: Cost
+    @usableFromInline let parent: PathNode?
 
+    @usableFromInline
     init(_ value: Value) {
         self.value = value
         costFromStart = 0
+        estimatedRemainingCost = 0
         parent = nil
     }
 
-    init(_ value: Value, moveCost: Cost, parent: PathNode) {
+    @usableFromInline
+    init(_ value: Value, moveCost: Cost, estimatedRemainingCost: Cost, parent: PathNode) {
         self.value = value
         self.parent = parent
         costFromStart = parent.costFromStart + moveCost
+        self.estimatedRemainingCost = estimatedRemainingCost
     }
 
+    @usableFromInline
     static func < (lhs: PathNode, rhs: PathNode) -> Bool {
-        lhs.costFromStart < rhs.costFromStart
+        lhs.costFromStart + lhs.estimatedRemainingCost < rhs.costFromStart + rhs
+            .estimatedRemainingCost
     }
 }
