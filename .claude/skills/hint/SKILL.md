@@ -29,4 +29,6 @@ If no year or day is given, ask, or infer from recent conversation. All of CLAUD
 
 5. **Write the hint.** The first sentence is the new fact. If deleting every sentence that restates their message would leave nothing, the hint has no content; rebuild it. No step labels.
 
+   Good: "Your part 2 is slow because it uses BFS. You need a faster search." Bad: a paragraph that describes BFS without naming it, followed by measurements.
+
    If the stuck point is a bug in their code or reasoning, use "Debugging my code or reasoning" in CLAUDE.md instead.
