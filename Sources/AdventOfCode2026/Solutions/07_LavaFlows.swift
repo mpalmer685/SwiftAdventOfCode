@@ -5,20 +5,91 @@ struct LavaFlows: Puzzle {
 
     func part1(input: Input) async throws -> String {
         let instructions = parseInstructions(from: input)
-        guard let shovelInstruction = instructions["SHOVEL"] else {
+        let instructionById = Dictionary(instructions) { current, _ in current }
+        guard let shovelInstruction = instructionById["SHOVEL"] else {
             fatalError("No instruction for shovel")
         }
-        let shovelLocation = resolveLocation(from: shovelInstruction, using: instructions)
+        let shovelLocation = resolveLocation(from: shovelInstruction, using: instructionById)
         return "\(shovelLocation.x),\(shovelLocation.y)"
     }
 
     func part2(input: Input) async throws -> String {
         let instructions = parseInstructions(from: input)
-        guard let xInstruction = instructions["X"] else {
-            fatalError("No instruction for X")
+        let columns = matrixColumnIndices(for: instructions)
+        guard let xColumn = columns["X"] else { fatalError("No column for X") }
+
+        let xRows = buildRows(
+            from: instructions,
+            using: columns,
+            positionComponent: \.x,
+            vectorComponent: \.dx,
+        )
+        let yRows = buildRows(
+            from: instructions,
+            using: columns,
+            positionComponent: \.y,
+            vectorComponent: \.dy,
+        )
+
+        let x = coordinateOfColumn(at: xColumn, from: xRows)
+        let y = coordinateOfColumn(at: xColumn, from: yRows)
+
+        return "\(x),\(y)"
+    }
+
+    private func matrixColumnIndices(for instructions: [(String, Instruction)]) -> [String: Int] {
+        var columns = instructions.reduce(into: [String: Int]()) { columns, line in
+            let (baseId, instruction) = line
+            var ids = [baseId]
+            switch instruction {
+                case let .between(first, second):
+                    ids += [first, second]
+                case let .relative(other, _):
+                    ids.append(other)
+                default:
+                    break
+            }
+            for id in ids where columns[id] == nil {
+                columns[id] = columns.count
+            }
         }
-        let xLocation = resolveLocation(from: xInstruction, using: instructions)
-        return "\(xLocation.x),\(xLocation.y)"
+        columns["constant"] = columns.count
+        return columns
+    }
+
+    private func buildRows(
+        from instructions: [(String, Instruction)],
+        using columns: [String: Int],
+        positionComponent: (Point2D) -> Int,
+        vectorComponent: (Vector2D) -> Int,
+    ) -> [[Int]] {
+        instructions.map { baseId, instruction in
+            let coefficients = switch instruction {
+                case let .absolute(position):
+                    [(baseId, 1), ("constant", positionComponent(position))]
+                case let .relative(other, offset):
+                    [(baseId, 1), (other, -1), ("constant", vectorComponent(offset))]
+                case let .between(first, second):
+                    [(baseId, 2), (first, -1), (second, -1), ("constant", 0)]
+            }
+
+            var row = Array(repeating: 0, count: columns.count)
+            for (id, coefficient) in coefficients {
+                guard let index = columns[id] else { fatalError() }
+                row[index] = coefficient
+            }
+
+            return row
+        }
+    }
+
+    private func coordinateOfColumn(at index: Int, from rows: [[Int]]) -> Int {
+        let matrix = Matrix<Rational>(integers: rows)
+        let columnValue = matrix.solveAugmented().value(ofVariable: index)
+        guard case let .determined(value) = columnValue, let integer = value.integerValue else {
+            fatalError("solution not found")
+        }
+        return integer
     }
 
     private func resolveLocation(
@@ -45,7 +116,7 @@ struct LavaFlows: Puzzle {
         }
     }
 
-    private func parseInstructions(from input: Input) -> [String: Instruction] {
+    private func parseInstructions(from input: Input) -> [(String, Instruction)] {
         let absolutePattern = Parse {
             CharacterSet.uppercaseLetters
             " is at "
@@ -82,11 +153,11 @@ struct LavaFlows: Puzzle {
         }
         let inputPattern = Many { linePattern } separator: { "\n" }
 
-        guard let keysAndValues = try? inputPattern.parse(input.raw) else {
+        guard let instructions = try? inputPattern.parse(input.raw) else {
             fatalError("Failed to parse input")
         }
 
-        return .init(keysAndValues) { current, _ in current }
+        return instructions
     }
 }
 
@@ -103,20 +174,3 @@ extension LavaFlows: TestablePuzzle {
         ]
     }
 }
-
-/*
-
- A = (1,1)
- B = (5,5)
-
- A-B = (-4,-4)
- (A-B)/2 = (-2,-2)
- A-(A-B)/2 = (1,1)-(-2,-2) = (3,3)
- B+(A-B)/2 = (5,5)+(-2,-2) = (3,3)
-
- B-A = (4,4)
- (B-A)/2 = (2,2)
- B-(B-A)/2 = (5,5)-(2,2) = (3,3)
- A+(B-A)/2 = (1,1)+(2,2) = (3,3)
-
- */
