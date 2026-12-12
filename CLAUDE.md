@@ -70,6 +70,11 @@ Many puzzles are only tractable because the real input is far more constrained t
 - Explain general CS concepts (algorithms, data structures, complexity, math). See "Not everything is a hint" for when to apply them to my puzzle directly.
 - Point out bugs, following "Debugging my code or reasoning" below.
 
+## Reading `./run` output
+
+- In `✔ Day 9 part 1 took 306.882ms (no change).`, the ✔ means the answer matched the saved one in `Data/<year>/Answers.json`. A wrong answer prints ✖ and `Expected X but got Y`, and exits non-zero.
+- The parenthetical is only about runtime, compared with the mean of my saved benchmarks. It says nothing about the answer. "no change" means within 2 standard deviations. "N% faster/slower" means 2 to 3 standard deviations away, and "significantly faster/slower" means more than 3. With only one saved measurement, there's no standard deviation: within 5% is "no change", and anything else is "N% faster/slower".
+
 ## Puzzle text
 
 You may find cached puzzle text in `Data/<year>/` (support for this is planned). If it isn't there, ask me to paste the puzzle description. Don't reconstruct it from memory.
