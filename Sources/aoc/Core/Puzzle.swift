@@ -18,6 +18,10 @@ extension TestablePuzzle {
 
     func run(_ testCases: [TestCase<Input>], for part: PuzzlePart) async throws -> Bool {
         print("Day \(Self.day) part \(part)")
+        guard testCases.isNotEmpty else {
+            print("  no test cases")
+            return true
+        }
         for (index, testCase) in testCases.enumerated() {
             let (input, expected) = testCase
             do {
@@ -57,6 +61,10 @@ extension TestablePuzzleWithConfig {
 
     func run(_ testCases: [TestCase<Input>], for part: PuzzlePart) async throws -> Bool {
         print("Day \(Self.day) part \(part)")
+        guard testCases.isNotEmpty else {
+            print("  no test cases")
+            return true
+        }
         for (index, testCase) in testCases.enumerated() {
             let (input, config, expected) = testCase
             do {
@@ -76,5 +84,11 @@ extension TestablePuzzleWithConfig {
         }
 
         return true
+    }
+}
+
+extension Puzzle {
+    var isTestable: Bool {
+        self is any TestablePuzzle || self is any TestablePuzzleWithConfig
     }
 }

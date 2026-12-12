@@ -4,7 +4,6 @@ public enum PuzzleError: Error {
     case partNotImplemented(_ part: Int)
     case noPuzzleInput(_ day: Int)
     case testableNotImplemented
-    case noTestCases
 }
 
 extension PuzzleError: CustomStringConvertible {
@@ -20,8 +19,6 @@ extension PuzzleError: CustomStringConvertible {
                 "Part \(part) not implemented"
             case .testableNotImplemented:
                 "TestablePuzzle not implemented"
-            case .noTestCases:
-                "No test cases found"
         }
     }
 }

@@ -38,6 +38,10 @@ if [[ $config == release ]]; then
     scratch=("${release_scratch_args[@]}")
 fi
 
+if [[ ${CLAUDECODE:-} == 1 ]]; then
+    args+=(-x)
+fi
+
 cmd=(swift run -c "$config" "${scratch[@]}" aoc --year "$year")
 
 case $subcommand in

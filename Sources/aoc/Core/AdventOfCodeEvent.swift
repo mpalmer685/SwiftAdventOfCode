@@ -1,7 +1,6 @@
 import Foundation
 
 import AOCKit
-import CLISpinner
 import Files
 
 // MARK: - Saved Results
@@ -36,12 +35,12 @@ extension AdventOfCodeEvent {
 // MARK: - Input
 
 extension AdventOfCodeEvent {
-    func input(for puzzle: any Puzzle) async throws -> Input {
+    func input(for puzzle: any Puzzle, interaction: UserInteraction) async throws -> Input {
         let puzzleStatic = type(of: puzzle)
         if let input = readInputFile(for: puzzleStatic.day) {
             return input
         }
-        if let input = await downloadInput(for: puzzleStatic.day) {
+        if let input = await downloadInput(for: puzzleStatic.day, interaction: interaction) {
             return input
         }
         throw PuzzleError.noPuzzleInput(puzzleStatic.day)
@@ -75,8 +74,9 @@ extension AdventOfCodeEvent {
         try? Folder(path: "Data/\(year)")
     }
 
-    private func downloadInput(for day: Int) async -> Input? {
-        guard confirm("Do you want to download the input for day \(day)?".cyan.bold) else {
+    private func downloadInput(for day: Int, interaction: UserInteraction) async -> Input? {
+        guard interaction.confirm("Do you want to download the input for day \(day)?".cyan.bold)
+        else {
             return nil
         }
 

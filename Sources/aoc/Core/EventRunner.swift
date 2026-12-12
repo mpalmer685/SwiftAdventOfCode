@@ -1,5 +1,4 @@
 import AOCKit
-import CLISpinner
 
 struct TestEventRunner {
     private let event: AdventOfCodeEvent
@@ -11,47 +10,35 @@ struct TestEventRunner {
     func testAllPuzzles() async throws -> Bool {
         let allDays = event.puzzles.map { type(of: $0).day }.sorted()
         return try await allDays.async.allSatisfy { day in
-            try await runTests(for: day)
+            guard try event.puzzle(for: day).isTestable else {
+                print("Day \(day)\n  no test cases")
+                return true
+            }
+            return try await runTests(for: day)
         }
     }
 
     func runTests(for day: Int) async throws -> Bool {
         try await PuzzlePart.allCases.async.allSatisfy { part in
-            try await runTests(for: day, part: part, allowNotTestable: true)
+            try await runTests(for: day, part: part)
         }
     }
 
-    func runTests(
-        for day: Int,
-        part: PuzzlePart,
-        allowNotTestable: Bool = false,
-    ) async throws -> Bool {
-        let puzzle = try event.puzzle(for: day)
-        if let puzzle = puzzle as? any TestablePuzzle {
-            return try await runTests(for: puzzle, part: part, allowNotTestable: allowNotTestable)
-        } else if let puzzle = puzzle as? any TestablePuzzleWithConfig {
-            return try await runTests(for: puzzle, part: part, allowNotTestable: allowNotTestable)
-        } else if !allowNotTestable {
-            throw PuzzleError.testableNotImplemented
-        } else {
-            return true
+    func runTests(for day: Int, part: PuzzlePart) async throws -> Bool {
+        switch try event.puzzle(for: day) {
+            case let puzzle as any TestablePuzzle:
+                try await runTests(for: puzzle, part: part)
+            case let puzzle as any TestablePuzzleWithConfig:
+                try await runTests(for: puzzle, part: part)
+            default:
+                throw PuzzleError.testableNotImplemented
         }
     }
 }
 
 private extension TestEventRunner {
-    private func runTests(
-        for puzzle: some TestablePuzzle,
-        part: PuzzlePart,
-        allowNotTestable: Bool,
-    ) async throws -> Bool {
+    private func runTests(for puzzle: some TestablePuzzle, part: PuzzlePart) async throws -> Bool {
         let testCases = puzzle.testCases(for: part)
-        guard testCases.isNotEmpty else {
-            if allowNotTestable {
-                return true
-            }
-            throw PuzzleError.noTestCases
-        }
         let testCasesWithInput = testCases.map { testCase in
             let input = switch testCase.input {
                 case let .raw(raw): Input(raw)
@@ -65,15 +52,8 @@ private extension TestEventRunner {
     private func runTests(
         for puzzle: some TestablePuzzleWithConfig,
         part: PuzzlePart,
-        allowNotTestable: Bool,
     ) async throws -> Bool {
         let testCases = puzzle.testCases(for: part)
-        guard testCases.isNotEmpty else {
-            if allowNotTestable {
-                return true
-            }
-            throw PuzzleError.noTestCases
-        }
         let testCasesWithInput = testCases.map { testCase in
             let input = switch testCase.input {
                 case let .raw(raw): Input(raw)
@@ -88,11 +68,20 @@ private extension TestEventRunner {
 struct EventRunner {
     private let event: AdventOfCodeEvent
     private let saveBenchmark: Bool
+    private let interaction: UserInteraction
+    private let makeStatusLine: (String) -> StatusLine
     private var savedResults: SavedResults
 
-    init(event: AdventOfCodeEvent, saveBenchmark: Bool) {
+    init(
+        event: AdventOfCodeEvent,
+        saveBenchmark: Bool,
+        interaction: UserInteraction,
+        makeStatusLine: @escaping (String) -> StatusLine,
+    ) {
         self.event = event
         self.saveBenchmark = saveBenchmark
+        self.interaction = interaction
+        self.makeStatusLine = makeStatusLine
         savedResults = event.savedResults
     }
 
@@ -109,7 +98,7 @@ struct EventRunner {
 
     mutating func checkAllParts(for day: Int) async throws -> Bool {
         var result = true
-        for part in PuzzlePart.allCases where event.hasSavedResult(for: day, part: part) {
+        for part in PuzzlePart.allCases {
             result &&= try await checkOutput(for: day, part: part)
         }
         try savedResults.save()
@@ -127,13 +116,13 @@ struct EventRunner {
 
     mutating func generateResult(for day: Int, part: PuzzlePart) async throws {
         let puzzle = try event.puzzle(for: day)
-        let input = try await event.input(for: puzzle)
+        let input = try await event.input(for: puzzle, interaction: interaction)
         let (result, duration) = try await measure {
             try await run(puzzle, part: part, with: input)
         }
-        copyToClipboard(result)
+        interaction.copyToClipboard(result)
         print("\(result) \("(took \(duration.formattedForDisplay()))".blue)")
-        if confirm("Is this correct?".cyan.bold) {
+        if interaction.confirm("Is this correct?".cyan.bold) {
             savedResults.update(day, for: part, to: result, duration: duration)
             try savedResults.save()
         }
@@ -145,31 +134,32 @@ private extension EventRunner {
         guard let (savedAnswer, savedBenchmark) =
             savedResults.savedResult(for: day, part)
         else {
-            throw PuzzleError.noSavedResults
+            print("-".lightBlack, "Day \(day) part \(part): no saved answer, skipped")
+            return true
         }
 
-        let spinner = Spinner(pattern: .dots, text: "Day \(day) part \(part)")
-        spinner.start()
+        let status = makeStatusLine("Day \(day) part \(part)")
+        status.start()
 
         do {
             let puzzle = try event.puzzle(for: day)
-            let input = try await event.input(for: puzzle)
+            let input = try await event.input(for: puzzle, interaction: interaction)
             let (result, newDuration) = try await measure {
                 try await run(puzzle, part: part, with: input)
             }
             guard result == savedAnswer else {
-                spinner.fail()
+                status.fail()
                 print("Expected \(savedAnswer) but got \(result)")
                 return false
             }
 
             if let savedBenchmark {
                 let comparison = newDuration.compared(to: savedBenchmark)
-                spinner.succeed(
+                status.succeed(
                     text: "Day \(day) part \(part) took \(newDuration.formattedForDisplay()) (\(comparison)).",
                 )
             } else {
-                spinner.succeed(
+                status.succeed(
                     text: "Day \(day) part \(part) took \(newDuration.formattedForDisplay()).",
                 )
             }
@@ -179,7 +169,7 @@ private extension EventRunner {
             }
             return true
         } catch {
-            spinner.fail()
+            status.fail()
             throw error
         }
     }

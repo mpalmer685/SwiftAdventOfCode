@@ -1,5 +1,6 @@
 import AOCKit
 import ArgumentParser
+import CLISpinner
 import Rainbow
 
 struct RunCommand: AsyncParsableCommand {
@@ -27,6 +28,9 @@ struct RunCommand: AsyncParsableCommand {
 
     @Flag(name: [.long, .customShort("x")])
     var experimental = false
+
+    @Flag(name: .long, help: "Don't prompt, copy to the clipboard, or show a spinner.")
+    var nonInteractive = false
 
     func validate() throws {
         if day == nil, part != nil {
@@ -57,6 +61,10 @@ struct RunCommand: AsyncParsableCommand {
     }
 
     func run() async throws {
+        if isInteractive(STDOUT_FILENO) {
+            restoreCursorOnCrash()
+        }
+
         let success = try await events.async.allSatisfy { event in
             if case .all = eventOptions.year {
                 print(String(describing: event.year).bold.underline)
@@ -99,7 +107,12 @@ struct RunCommand: AsyncParsableCommand {
     }
 
     private func run(_ event: AdventOfCodeEvent) async throws -> Bool {
-        var runner = EventRunner(event: event, saveBenchmark: !experimental)
+        var runner = EventRunner(
+            event: event,
+            saveBenchmark: !experimental,
+            interaction: interaction,
+            makeStatusLine: makeStatusLine,
+        )
         if let day, let part {
             if event.hasSavedResult(for: day, part: part) {
                 return try await runner.checkPuzzleMatchesSavedAnswer(for: day, part: part)
@@ -124,5 +137,23 @@ struct RunCommand: AsyncParsableCommand {
         } else {
             return try await runner.checkAllPuzzles()
         }
+    }
+}
+
+// MARK: - Interactivity
+
+private extension RunCommand {
+    var interaction: UserInteraction {
+        isInteractive(STDIN_FILENO) ? TerminalInteraction() : NoUserInteraction()
+    }
+
+    var makeStatusLine: (String) -> StatusLine {
+        isInteractive(STDOUT_FILENO)
+            ? { Spinner(pattern: .dots, text: $0) }
+            : { PlainStatusLine(text: $0) }
+    }
+
+    func isInteractive(_ fileDescriptor: Int32) -> Bool {
+        !nonInteractive && isatty(fileDescriptor) != 0
     }
 }

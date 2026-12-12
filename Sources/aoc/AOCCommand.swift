@@ -26,9 +26,4 @@ struct AOCCommand: AsyncParsableCommand {
         subcommands: [RunCommand.self, StatsCommand.self],
         defaultSubcommand: RunCommand.self,
     )
-
-    static func main() async {
-        restoreCursorOnCrash()
-        await main(nil)
-    }
 }

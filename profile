@@ -5,9 +5,8 @@
 # Usage:
 #    ./profile <day>|today [--part 1|2] [--year <year>] [--template <name>] [--no-open]
 #
-# Only days/parts with a saved answer can be profiled: an unsaved part makes aoc prompt
-# for confirmation, which would hang under xctrace. Runs pass -x so profiler-inflated
-# timings aren't saved as benchmarks.
+# Runs pass -x so profiler-inflated timings aren't saved as benchmarks, and
+# --non-interactive so a run never stops at a prompt.
 #
 # Recordings with the same year/day/part/template are appended as named runs to one
 # Traces/*.trace file, so Instruments can compare before and after a change.
@@ -58,18 +57,6 @@ if [[ -n $part && $part != 1 && $part != 2 ]]; then
     exit 1
 fi
 
-# Require a saved answer (see the note at the top).
-answers="Data/$year/Answers.json"
-if [[ -n $part ]]; then
-    filter=".[\"$day\"].part$part"
-else
-    filter=".[\"$day\"] | (.part1 // .part2)"
-fi
-if [[ ! -f $answers ]] || ! jq -e "$filter" "$answers" > /dev/null; then
-    echo "No saved answer for $year day $day${part:+ part $part}. Solve it with ./run first." >&2
-    exit 1
-fi
-
 build_release_aoc || exit 1
 
 slug=$(echo "$template" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
@@ -90,7 +77,7 @@ if [[ -n $(git status --porcelain --untracked-files=no) ]]; then
 fi
 record+=(--run-name "$(date +'%Y-%m-%d %H:%M:%S') @ $revision")
 
-aoc_args=(--year "$year" --day "$day" -x)
+aoc_args=(--year "$year" --day "$day" -x --non-interactive)
 if [[ -n $part ]]; then
     aoc_args+=(--part "$part")
 fi
