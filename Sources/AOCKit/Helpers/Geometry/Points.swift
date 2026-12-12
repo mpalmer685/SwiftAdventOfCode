@@ -66,6 +66,7 @@ public extension PointProtocol {
         zip(components, other.components).reduce(0) { $0 + abs($1.0 - $1.1) }
     }
 
+    @inlinable
     func vector(towards other: Self) -> Vector {
         if other == self {
             return .zero

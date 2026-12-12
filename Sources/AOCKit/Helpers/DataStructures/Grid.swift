@@ -1,5 +1,6 @@
 public struct Grid<Cell: Sendable>: Sendable {
-    private(set) var cells: [[Cell]]
+    @usableFromInline
+    var cells: [[Cell]]
 
     public init(_ cells: [[Cell]]) {
         let width = cells[0].count
@@ -31,14 +32,17 @@ public struct Grid<Cell: Sendable>: Sendable {
         cells.indices.flatMap { y in cells[y].indices.map { x in Point2D(x, y) } }
     }
 
+    @inlinable
     public func contains(_ point: Point2D) -> Bool {
         point.x.isBetween(0, and: width - 1) && point.y.isBetween(0, and: height - 1)
     }
 
+    @inlinable
     public func contains(x: Int, y: Int) -> Bool {
         (0 ..< width).contains(x) && (0 ..< height).contains(y)
     }
 
+    @inlinable
     public subscript(_ point: Point2D) -> Cell {
         get {
             guard contains(point) else { fatalError("Out of bounds: \(point)") }
