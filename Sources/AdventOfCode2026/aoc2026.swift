@@ -13,5 +13,6 @@ public let aoc2026 = AdventOfCodeEvent(
         WordPass(),
         PeacefulParlor(),
         IcyExpanse(),
+        SprawlingWarehouse(),
     ],
 )
