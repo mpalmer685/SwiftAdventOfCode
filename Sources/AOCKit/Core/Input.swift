@@ -56,6 +56,14 @@ public final class Input: StringInput {
     public init(_ raw: String) {
         self.raw = raw.trimmingCharacters(in: .newlines)
     }
+
+    public func lineGroups(separatedBy separator: CharacterSet) -> [[Line]] {
+        words(separatedBy: separator).raw.map(Input.init).lines
+    }
+
+    public func lineGroups(separatedBy separator: String) -> [[Line]] {
+        words(separatedBy: separator).raw.map(Input.init).lines
+    }
 }
 
 public final class Line: StringInput {
