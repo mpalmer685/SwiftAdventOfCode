@@ -1,4 +1,5 @@
 import AdventOfCode2015
+import AdventOfCode2017
 import AdventOfCode2020
 import AdventOfCode2021
 import AdventOfCode2022
@@ -13,6 +14,7 @@ import ArgumentParser
 struct AOCCommand: AsyncParsableCommand {
     static let events: [AdventOfCodeEvent] = [
         aoc2015,
+        aoc2017,
         aoc2020,
         aoc2021,
         aoc2022,

@@ -1,0 +1,11 @@
+import AOCKit
+
+public let aoc2017 = AdventOfCodeEvent(
+    year: 2017,
+    puzzles: [
+        InverseCaptcha(),
+        CorruptionChecksum(),
+        SpiralMemory(),
+        HighEntropyPassphrases(),
+    ],
+)
