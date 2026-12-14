@@ -17,6 +17,10 @@ let package = Package(
             targets: ["AdventOfCode2015"],
         ),
         .library(
+            name: "AdventOfCode2017",
+            targets: ["AdventOfCode2017"],
+        ),
+        .library(
             name: "AdventOfCode2020",
             targets: ["AdventOfCode2020"],
         ),
@@ -83,6 +87,10 @@ let package = Package(
             dependencies: ["AOCKit"],
         ),
         .target(
+            name: "AdventOfCode2017",
+            dependencies: ["AOCKit"],
+        ),
+        .target(
             name: "AdventOfCode2020",
             dependencies: ["AOCKit"],
         ),
@@ -115,6 +123,7 @@ let package = Package(
             dependencies: [
                 "AOCKit",
                 "AdventOfCode2015",
+                "AdventOfCode2017",
                 "AdventOfCode2020",
                 "AdventOfCode2021",
                 "AdventOfCode2022",
