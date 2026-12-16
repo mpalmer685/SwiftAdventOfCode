@@ -3,7 +3,16 @@
         {
             "type": "swift",
             "request": "launch",
-            "args": [],
+            "args": [
+                "--year",
+                "${input:year}",
+                "--day",
+                "${input:day}",
+                "--part",
+                "${input:part}",
+                "--non-interactive",
+                "--test"
+            ],
             "cwd": "${workspaceFolder:advent-of-code}",
             "name": "Debug aoc",
             "preLaunchTask": "swift: Build Debug aoc",
@@ -19,6 +28,23 @@
             "preLaunchTask": "swift: Build Release aoc",
             "target": "aoc",
             "configuration": "release"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "year",
+            "type": "promptString",
+            "description": "Year"
+        },
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Day"
+        },
+        {
+            "id": "part",
+            "type": "promptString",
+            "description": "Part"
         }
     ]
 }

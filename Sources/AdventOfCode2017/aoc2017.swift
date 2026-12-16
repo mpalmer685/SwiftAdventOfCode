@@ -7,5 +7,8 @@ public let aoc2017 = AdventOfCodeEvent(
         CorruptionChecksum(),
         SpiralMemory(),
         HighEntropyPassphrases(),
+        MazeOfTwistyTrampolines(),
+        MemoryReallocation(),
+        RecursiveCircus(),
     ],
 )
