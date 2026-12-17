@@ -4,40 +4,30 @@ struct RecursiveCircus: Puzzle {
     static let day = 7
 
     func part1(input: Input) async throws -> String {
-        let tower = parseTower(from: input)
+        let tower = try parseTower(from: input)
         return tower.root.name
     }
 
     func part2(input: Input) async throws -> Int {
-        let tower = parseTower(from: input)
+        let tower = try parseTower(from: input)
         return tower.weightNeededToBalance()
     }
 
-    private func parseTower(from input: Input) -> Tower {
-        let program = Parse {
-            CharacterSet.lowercaseLetters
+    private func parseTower(from input: Input) throws -> Tower {
+        let programs = try input.parseLines {
+            CharacterSet.lowercaseLetters.map(String.init)
             " ("
             Int.parser()
             ")"
             Optionally {
                 " -> "
-                Many { CharacterSet.lowercaseLetters } separator: { ", " }
+                Many {
+                    CharacterSet.lowercaseLetters.map(String.init)
+                } separator: { ", " }
             }
-        }.map { id, weight, childIds in
-            let name = String(id)
-            let children = if let childIds {
-                childIds.map(String.init)
-            } else {
-                [String]()
-            }
-
-            return Program(name: name, weight: weight, children: children)
         }
-
-        let inputPattern = Many { program } separator: { "\n" }
-
-        guard let programs = try? inputPattern.parse(input.raw) else {
-            fatalError("Failed to parse input")
+        .map { id, weight, children in
+            Program(name: id, weight: weight, children: children ?? [])
         }
 
         return Tower(programs)

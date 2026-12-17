@@ -50,6 +50,36 @@ public extension StringInput {
     }
 }
 
+public extension StringInput {
+    func parse<P: Parser>(using parser: P) throws -> P.Output where P.Input == Substring {
+        try parser.parse(raw)
+    }
+
+    func parseLines<P: Parser>(using parser: P) throws -> [P.Output] where P.Input == Substring {
+        let manyParser = Many {
+            parser
+        } separator: {
+            "\n"
+        } terminator: {
+            End()
+        }
+
+        return try manyParser.parse(raw)
+    }
+
+    func parse<P: Parser>(@ParserBuilder<Substring>with build: () -> P) throws -> P.Output
+        where P.Input == Substring
+    {
+        try parse(using: build())
+    }
+
+    func parseLines<P: Parser>(@ParserBuilder<Substring> with build: () -> P) throws -> [P.Output]
+        where P.Input == Substring
+    {
+        try parseLines(using: build())
+    }
+}
+
 public final class Input: StringInput {
     public let raw: String
 
