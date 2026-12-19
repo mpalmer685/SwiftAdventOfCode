@@ -62,7 +62,8 @@ public extension PointProtocol where Precision: BinaryInteger {
 }
 
 public extension PointProtocol {
-    @inlinable func manhattanDistance(to other: Self) -> Precision {
+    @inlinable
+    func manhattanDistance(to other: Self) -> Precision {
         zip(components, other.components).reduce(0) { $0 + abs($1.0 - $1.1) }
     }
 
