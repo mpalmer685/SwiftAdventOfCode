@@ -10,5 +10,11 @@ public let aoc2017 = AdventOfCodeEvent(
         MazeOfTwistyTrampolines(),
         MemoryReallocation(),
         RecursiveCircus(),
+        HeardYouLikeRegisters(),
+        StreamProcessing(),
+        KnotHash(),
+        HexEd(),
+        DigitalPlumber(),
+        PacketScanners(),
     ],
 )
