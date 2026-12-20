@@ -16,5 +16,8 @@ public let aoc2017 = AdventOfCodeEvent(
         HexEd(),
         DigitalPlumber(),
         PacketScanners(),
+        DiskDefragmentation(),
+        DuelingGenerators(),
+        PermutationPromenade(),
     ],
 )

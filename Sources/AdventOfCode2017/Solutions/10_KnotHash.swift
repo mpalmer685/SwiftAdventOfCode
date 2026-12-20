@@ -25,14 +25,53 @@ struct KnotHash: Puzzle {
         for _ in 0 ..< 64 {
             hasher.hash(using: lengths)
         }
-        return hasher.denseHash
+        return hasher.result.denseHash
     }
 }
 
-private struct KnotHasher {
+struct KnotHasher {
     private var list: [Int]
     private var current: Int
     private var skipSize: Int
+
+    struct HashResult {
+        private let list: [Int]
+
+        init(list: [Int]) {
+            self.list = list
+        }
+
+        var denseHash: String {
+            list
+                .chunks(ofCount: 16)
+                .map { block in block.reduce(0, ^) }
+                .map { String(format: "%02X", $0).lowercased() }
+                .joined()
+        }
+
+        var bits: [Bool] {
+            list
+                .chunks(ofCount: 16)
+                .map { block in block.reduce(0, ^) }
+                .flatMap { i in
+                    String(i, radix: 2)
+                        .padded(toLength: 8, withPad: "0", padding: .left)
+                        .map { $0 == "1" }
+                }
+        }
+    }
+
+    static func hash(_ input: String) -> HashResult {
+        let lengths = input.map { c in
+            Int(c.asciiValue!)
+        } + [17, 31, 73, 47, 23]
+        var hasher = KnotHasher(listSize: 256)
+        for _ in 0 ..< 64 {
+            hasher.hash(using: lengths)
+        }
+
+        return HashResult(list: hasher.list)
+    }
 
     init(listSize: Int) {
         list = Array(0 ..< listSize)
@@ -40,16 +79,10 @@ private struct KnotHasher {
         skipSize = 0
     }
 
+    var result: HashResult { .init(list: list) }
+
     var check: Int {
         list[0] * list[1]
-    }
-
-    var denseHash: String {
-        list
-            .chunks(ofCount: 16)
-            .map { block in block.reduce(0, ^) }
-            .map { String(format: "%02X", $0).lowercased() }
-            .joined()
     }
 
     mutating func hash(using lengths: [Int]) {
