@@ -78,6 +78,10 @@ let package = Package(
             name: "AOCKitTests",
             dependencies: ["AOCKit"],
         ),
+        .testTarget(
+            name: "aocTests",
+            dependencies: ["aoc"],
+        ),
         .target(
             name: "AdventOfCode2015",
             dependencies: ["AOCKit"],
