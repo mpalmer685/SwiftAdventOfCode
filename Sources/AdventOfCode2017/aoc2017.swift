@@ -19,5 +19,6 @@ public let aoc2017 = AdventOfCodeEvent(
         DiskDefragmentation(),
         DuelingGenerators(),
         PermutationPromenade(),
+        Spinlock(),
     ],
 )
