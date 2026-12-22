@@ -23,7 +23,8 @@ struct AOCCommand: AsyncParsableCommand {
     ]
 
     static let configuration = CommandConfiguration(
-        subcommands: [RunCommand.self, StatsCommand.self],
+        commandName: "aoc",
+        subcommands: [RunCommand.self, StatsCommand.self, CreateCommand.self],
         defaultSubcommand: RunCommand.self,
     )
 }
