@@ -1,6 +1,7 @@
 // swift-tools-version: 6.4
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
+import CompilerPluginSupport
 import Foundation
 import PackageDescription
 
@@ -62,16 +63,36 @@ let package = Package(
         .package(url: "https://github.com/mpalmer685/swift-ascii-table", exact: "0.2.0"),
         .package(url: "https://github.com/apple/swift-async-algorithms", from: "1.0.0"),
         .package(url: "https://github.com/pointfreeco/swift-parsing", from: "0.15.3"),
+        .package(url: "https://github.com/swiftlang/swift-syntax", "602.0.0" ..< "605.0.0"),
     ],
     targets: [
+        .macro(
+            name: "AOCKitMacros",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftDiagnostics", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ],
+        ),
         .target(
             name: "AOCKit",
             dependencies: [
+                "AOCKitMacros",
                 .product(name: "Algorithms", package: "swift-algorithms"),
                 .product(name: "AsyncAlgorithms", package: "swift-async-algorithms"),
                 .product(name: "Collections", package: "swift-collections"),
                 .product(name: "Files", package: "Files"),
                 .product(name: "Parsing", package: "swift-parsing"),
+            ],
+        ),
+        .testTarget(
+            name: "AOCKitMacrosTests",
+            dependencies: [
+                "AOCKitMacros",
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacrosGenericTestSupport", package: "swift-syntax"),
             ],
         ),
         .testTarget(

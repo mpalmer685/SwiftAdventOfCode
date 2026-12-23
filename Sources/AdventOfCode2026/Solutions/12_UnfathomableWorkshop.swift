@@ -1,5 +1,6 @@
 import AOCKit
 
+@TestCase(.example, part1: 19_472_200)
 struct UnfathomableWorkshop: Puzzle {
     static let day = 12
 
@@ -216,13 +217,5 @@ private struct CostTable {
             }
             return (to, cost)
         }
-    }
-}
-
-extension UnfathomableWorkshop: TestablePuzzle {
-    var testCases: [TestCase<Int, Int>] {
-        [
-            .given(.example).expects(part1: 19_472_200),
-        ]
     }
 }

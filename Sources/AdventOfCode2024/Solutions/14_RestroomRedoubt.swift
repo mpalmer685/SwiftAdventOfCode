@@ -1,5 +1,6 @@
 import AOCKit
 
+@TestCase(.example, config: (11, 7), part1: 12)
 struct RestroomRedoubt: Puzzle {
     static let day = 14
 
@@ -94,13 +95,5 @@ private extension Int {
     func wrapped(to range: Range<Self>) -> Self {
         let distance = range.upperBound - range.lowerBound
         return ((self - range.lowerBound) % distance + distance) % distance + range.lowerBound
-    }
-}
-
-extension RestroomRedoubt: TestablePuzzleWithConfig {
-    var testCases: [TestCaseWithConfig<Int, Int, (width: Int, height: Int)>] {
-        [
-            .given(.example, config: (11, 7)).expects(part1: 12),
-        ]
     }
 }

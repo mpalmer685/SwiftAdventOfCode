@@ -87,7 +87,7 @@ public struct TestCaseWithConfig<
     }
 }
 
-public enum InputSource: Sendable {
+public enum InputSource: Equatable, Sendable {
     case raw(String)
     case file(String)
 
@@ -99,5 +99,11 @@ public enum InputSource: Sendable {
 
     public static func example(_ prefix: String) -> Self {
         .file("\(prefix).example")
+    }
+}
+
+extension InputSource: ExpressibleByStringLiteral {
+    public init(stringLiteral value: StringLiteralType) {
+        self = .raw(value)
     }
 }
